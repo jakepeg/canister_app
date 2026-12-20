@@ -1,54 +1,60 @@
 # Canister Cloud
 
-Canister Cloud is a secure, scalable, and fully on-chain document storage and management dApp. Built on the **Internet Computer (ICP)** by **Dfinity**, it leverages blockchain technology to provide a decentralized, tamper-proof solution for document management. 
+Canister Cloud is an on-chain document storage and sharing app built on the
+Internet Computer (ICP). It began as a fork of DocuHub and was customised with
+support from a DFINITY grant, adding VetKey-backed encryption for stored files.
+
+> Note: this repository contains the earlier Canister Cloud document app. The
+> current Canister time-capsule product at [canister.co](https://canister.co)
+> lives in a separate repository.
 
 ## Features
 
-- **Drag-and-Drop File Upload** – Easily upload documents for streamlined management.
-- **Enhanced Document Requests and Sharing** – Request multiple documents in a single workflow and create workflow templates.
-- **VETKey-Backed Storage Security** – Strengthened file storage with VETKey-based encryption.
-- **File Management Tools** – Rename and delete files for better organization.
+- Drag-and-drop file upload and file management (rename, delete)
+- Document requests and sharing, including multi-document request workflows
+  and reusable templates
+- VetKey-backed encryption for file storage and access
+- Internet Identity authentication
 
-## Technology Stack
+## Technology stack
 
-Canister Cloud is developed using:
-- **Rust**
-- **Svelte**
-- **TailwindCSS**
-- **Internet Identity** – Secure, decentralized authentication for user access.
-- **VETKeys** – Advanced encryption mechanism for securing document storage and access.
+- **Backend:** Rust canister (`backend/`, candid interface in
+  `backend/service.did`)
+- **Frontend:** Svelte + TailwindCSS (`frontend/`), served as an ICP assets
+  canister
+- **Auth:** Internet Identity
+- **Encryption:** VetKeys (chain-key cryptography)
+
+The backend is a shared canister serving all users; files are stored encrypted
+and shared by principal/alias rather than deployed as one canister per file.
 
 ## Development
 
-To run the dApp locally, start the Internet Computer backend:
+Prerequisites: `dfx`, Node.js and `pnpm`.
 
 ```sh
-# Start the local DFX environment
+# Start a local replica
 dfx start --clean
-```
 
-In another terminal, install dependencies and deploy the canisters:
-
-```sh
-# Install frontend dependencies
-npm install -g pnpm
+# In another terminal: install dependencies and deploy the canisters
 pnpm install
-
-# Deploy the canisters
 dfx deploy
 ```
 
-## Local Frontend Development
-
-After deploying Internet Identity and the backend canister locally, you can start the dApp frontend:
+For frontend development against the local deployment:
 
 ```sh
 pnpm --filter frontend run dev
 ```
 
-## Resources
+## Security
 
-- **Dapp:** [www.canister.co](https://www.canister.co)
-- **GitHub Repo:** [https://github.com/jakepeg/canister_app](https://github.com/jakepeg/canister_app)
-- **X/Twitter:** [https://x.com/CanisterCloud](https://x.com/CanisterCloud)
-- **LinkedIn:** [https://www.linkedin.com/company/canister-cloud/](https://www.linkedin.com/company/canister-cloud/)
+Never commit identity files (`.pem`), `.env` files or other secrets to this
+repository. If an identity key has ever been committed, treat it as exposed:
+rotate the identity and purge the file from git history.
+
+## Links
+
+- Website: [www.canister.co](https://www.canister.co)
+- X/Twitter: [x.com/CanisterCloud](https://x.com/CanisterCloud)
+- LinkedIn: [Canister Cloud](https://www.linkedin.com/company/canister-cloud/)
